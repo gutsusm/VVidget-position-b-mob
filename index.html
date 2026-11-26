@@ -34,9 +34,7 @@ body{
   background-color:#191919!important;
 }
 
-html{
-  color-scheme:dark;
-}
+html{color-scheme:dark}
 
 body{
   color:var(--txt);
@@ -87,14 +85,14 @@ body{
 
 .status{display:none}
 
-button,
-input{font:inherit}
+button,input{font:inherit}
 
 .workspace{
   display:flex;
   flex-direction:column;
   gap:9px;
   align-items:stretch;
+  position:relative;
 }
 
 .inputs-panel{
@@ -107,7 +105,6 @@ input{font:inherit}
   isolation:isolate;
 }
 
-/* Large, subtle brand watermark layered across the input area */
 .inputs-watermark{
   position:absolute;
   inset:0;
@@ -117,7 +114,7 @@ input{font:inherit}
   z-index:2;
   color:#ffffff;
   opacity:.045;
-  font-family:"Arial Black", "Helvetica Neue", Arial, sans-serif;
+  font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;
   font-size:38px;
   line-height:1;
   font-weight:900;
@@ -151,9 +148,7 @@ input{font:inherit}
   gap:7px;
 }
 
-.field{
-  min-width:0;
-}
+.field{min-width:0}
 
 .assetfield,
 .balancefield{
@@ -202,9 +197,7 @@ input{font:inherit}
   width:100%;
 }
 
-.currency-wrap .control{
-  padding-right:19px;
-}
+.currency-wrap .control{padding-right:19px}
 
 .currency-symbol{
   position:absolute;
@@ -217,9 +210,7 @@ input{font:inherit}
   pointer-events:none;
 }
 
-.selectwrap{
-  position:relative;
-}
+.selectwrap{position:relative}
 
 .selectbtn{
   display:flex;
@@ -236,10 +227,12 @@ input{font:inherit}
   white-space:nowrap;
 }
 
+/* DROPDOWN OVERLAY FIX */
+
 .drop{
   display:none;
   position:absolute;
-  z-index:20;
+  z-index:1000;
   top:30px;
   left:0;
   width:min(300px,88vw);
@@ -249,10 +242,39 @@ input{font:inherit}
   background:#242424;
   border:1px solid #444444;
   border-radius:8px;
-  box-shadow:0 12px 30px #0009;
+  box-shadow:0 12px 30px #000b;
 }
 
 .drop.open{display:block}
+
+/* Raise the entire main row above the price row */
+
+.inputs-panel:has(.drop.open) > .mainrow{
+  z-index:100;
+}
+
+/* Raise only the field containing the opened dropdown */
+
+.mainrow .field:has(.drop.open){
+  position:relative;
+  z-index:101;
+}
+
+/* Keep dropdown above watermark and neighboring controls */
+
+.mainrow .field:has(.drop.open) .drop{
+  z-index:102;
+}
+
+/* Ensure the workspace doesn't clip dropdowns */
+
+.workspace,
+.inputs-panel,
+.mainrow,
+.mainrow .field,
+.selectwrap{
+  overflow:visible;
+}
 
 .search{
   width:100%;
@@ -289,9 +311,7 @@ input{font:inherit}
 }
 
 .item:hover,
-.item.sel{
-  background:#353535;
-}
+.item.sel{background:#353535}
 
 .star{
   border:0;
@@ -412,17 +432,17 @@ input{font:inherit}
   cursor:pointer;
 }
 
-.msg,
-.foot{display:none}
+.msg,.foot{display:none}
 
-/* Settings overlay */
+/* SETTINGS */
+
 .settings{
   display:none;
   position:absolute;
   top:42px;
   left:10px;
   right:10px;
-  z-index:50;
+  z-index:200;
   margin:0;
   padding:12px;
   border:1px solid #444444;
@@ -507,24 +527,83 @@ input{font:inherit}
   font-size:11px;
 }
 
-/* Compact vertical phone layout */
+/* COMPACT VERTICAL LAYOUT */
+
 .top{margin-bottom:8px}
 .brand{font-size:9px;letter-spacing:1.05px}
 .inputs-panel{gap:7px}
-.mainrow{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5px;row-gap:6px}
-.mainrow .label,.prices .label{font-size:6.5px;letter-spacing:.25px;margin-bottom:2px}
-.mainrow .control,.mainrow .selectbtn{height:25px;font-size:9px;padding:0 4px;border-radius:4px}
+
+.mainrow{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:5px;
+  row-gap:6px;
+}
+
+.mainrow .label,
+.prices .label{
+  font-size:6.5px;
+  letter-spacing:.25px;
+  margin-bottom:2px;
+}
+
+.mainrow .control,
+.mainrow .selectbtn{
+  height:25px;
+  font-size:9px;
+  padding:0 4px;
+  border-radius:4px;
+}
+
 .mainrow .currency-wrap .control{padding-right:15px}
 .mainrow .currency-symbol{right:5px;font-size:8px}
+
 .riskfield{grid-column:1/-1}
 .risks{gap:2px}
-.risk{height:23px;font-size:8px;padding:0 1px;border-radius:4px}
-.custom{width:43px;flex:0 0 43px;height:23px;font-size:8px}
-.prices{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.prices .control{height:29px;font-size:10px;padding:0 4px;border-radius:4px}
-.result{min-height:62px;padding:8px 10px}
-.copy{height:28px;padding:0 11px;font-size:8px}
-.settings{top:38px;left:7px;right:7px;max-height:calc(100vh - 46px)}
+
+.risk{
+  height:23px;
+  font-size:8px;
+  padding:0 1px;
+  border-radius:4px;
+}
+
+.custom{
+  width:43px;
+  flex:0 0 43px;
+  height:23px;
+  font-size:8px;
+}
+
+.prices{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+}
+
+.prices .control{
+  height:29px;
+  font-size:10px;
+  padding:0 4px;
+  border-radius:4px;
+}
+
+.result{
+  min-height:62px;
+  padding:8px 10px;
+}
+
+.copy{
+  height:28px;
+  padding:0 11px;
+  font-size:8px;
+}
+
+.settings{
+  top:38px;
+  left:7px;
+  right:7px;
+  max-height:calc(100vh - 46px);
+}
+
 .settingsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .settings .control{height:32px}
 
@@ -539,7 +618,6 @@ input{font:inherit}
  .prices{gap:4px}
  .prices .control{font-size:9px}
 }
-
 </style>
 </head>
 
@@ -638,14 +716,11 @@ input{font:inherit}
 </div>
 
 <div class="result">
-
  <div>
   <div class="lotlabel">POSITION SIZE</div>
   <div class="lot" id="lot">— <small>LOT</small></div>
  </div>
-
  <button class="copy" id="copy">COPY</button>
-
 </div>
 </div>
 
@@ -658,7 +733,6 @@ input{font:inherit}
  </div>
 
  <div class="settingsgrid">
-
   <div class="field">
    <div class="label">TWELVE DATA API KEY</div>
    <input class="control" id="apikey" type="password" placeholder="Paste API key">
@@ -678,7 +752,6 @@ input{font:inherit}
    <div class="label">VOLUME STEP</div>
    <input class="control" id="step" type="number" min=".000001" step="any" value=".01">
   </div>
-
  </div>
 
  <div class="note">
@@ -710,7 +783,6 @@ const A=[
 ["NZDUSD","Forex Majors","NZD/USD","fx",100000],
 ["USDCAD","Forex Majors","USD/CAD","fx",100000],
 ["USDCHF","Forex Majors","USD/CHF","fx",100000],
-
 ["EURGBP","Forex Crosses","EUR/GBP","fx",100000],
 ["EURJPY","Forex Crosses","EUR/JPY","fx",100000],
 ["GBPJPY","Forex Crosses","GBP/JPY","fx",100000],
@@ -718,31 +790,27 @@ const A=[
 ["EURCHF","Forex Crosses","EUR/CHF","fx",100000],
 ["GBPCAD","Forex Crosses","GBP/CAD","fx",100000],
 ["EURAUD","Forex Crosses","EUR/AUD","fx",100000],
-
 ["XAUUSD","Metals","XAU/USD","metal",100],
 ["XAGUSD","Metals","XAG/USD","metal",5000],
 ["XPTUSD","Metals","XPT/USD","metal",null],
 ["XPDUSD","Metals","XPD/USD","metal",null],
-
 ["US30","Indices","","manual",null],
 ["NAS100","Indices","","manual",null],
 ["SPX500","Indices","","manual",null],
 ["GER40","Indices","","manual",null],
 ["UK100","Indices","","manual",null],
 ["JP225","Indices","","manual",null],
-
 ["BTCUSD","Crypto","BTC/USD","crypto",1],
 ["ETHUSD","Crypto","ETH/USD","crypto",1],
 ["LTCUSD","Crypto","LTC/USD","crypto",1],
 ["XRPUSD","Crypto","XRP/USD","crypto",1],
-
 ["USOIL","Energies","WTI/USD","energy",null],
 ["UKOIL","Energies","BRENT/USD","energy",null]
 ];
 
 let S={};
 try{
-  S=JSON.parse(localStorage.getItem(KEY)||"{}");
+ S=JSON.parse(localStorage.getItem(KEY)||"{}");
 }catch(e){}
 
 let firm=S.firm||"",
@@ -1085,7 +1153,6 @@ const closeSettings=()=>$("settings").classList.remove("open");
 $("gear").onclick=()=>
  $("settings").classList.toggle("open");
 
-// Explicitly wire the close control and provide quick exit methods.
 $("settingsClose").addEventListener("click",e=>{
  e.preventDefault();
  e.stopPropagation();
@@ -1093,7 +1160,11 @@ $("settingsClose").addEventListener("click",e=>{
 });
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeSettings();
+ if(e.key==="Escape"){
+  closeSettings();
+  $("firmdrop").classList.remove("open");
+  $("assetdrop").classList.remove("open");
+ }
 });
 
 $("save").onclick=()=>{
@@ -1127,8 +1198,6 @@ $("copy").onclick=async()=>{
   message("Clipboard unavailable. Copy the lot size manually.",true);
  }
 };
-
-// Compact vertical mobile layout: no page scaling or main-view scrolling.
 
 function init(){
 
